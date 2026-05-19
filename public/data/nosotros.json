@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "nombre": "Lucas Caballero",
+        "email": "Lucascaballero@mail.com",
+        "puesto": "Director Creativo",
+        "foto": "/images/lucas.jpeg"
+    },
+      {
+        "id": 2,
+        "nombre": "Julieta Canillas",
+        "email": "julietacanillas@mail.com",
+        "puesto": "Directora Creativa",
+        "foto": "/images/juli.jpeg"
+    },
+      {
+        "id": 3,
+        "nombre": "Julián Caicedo",
+        "email": "juliancaicedo@mail.com",
+        "puesto": "Filmmaker",
+        "foto": "/images/julian.jpg"
+    },
+      {
+        "id": 1,
+        "nombre": "Facundo Contreras",
+        "email": "facucontreras@mail.com",
+        "puesto": "Community Manager",
+        "foto": "/images/facu.JPG"
+    }
+
+    
+]

@@ -1,0 +1,41 @@
+.avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* cuadrado uniforme */
+  object-fit: cover;     /* recorte sin deformar */
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+  max-width: 200PX;
+}
+
+@media (min-width: 768px) {
+  .avatar{
+    max-width: 150px;
+  }
+}
+
+.card{
+  margin: 1em;
+  border-radius: 25px;
+  text-align: center;
+  background-color: #141414;
+  
+}
+
+.cardbody{
+  padding-block: 1.5em;
+}
+
+.cardbody h6{
+  font-size: 1em;
+  color: #fff;
+}
+
+.cardbody p{
+  color: #82d1cd;
+  font-size: 0.7em;
+}
+
+.cardbody small{
+  color: #d8d8d8;
+  font-size: 0.6em;
+}

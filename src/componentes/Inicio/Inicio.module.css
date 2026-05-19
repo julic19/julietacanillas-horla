@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Special+Elite&display=swap');
+
+.inicio{
+    
+    background-image: linear-gradient(0deg,rgba(209, 209, 209, 1) 0%, rgba(242, 242, 242, 1) 100%, rgba(201, 201, 201, 1) 100%) ;
+    text-align: center;
+}
+
+.titulo{
+    text-align: center;
+    margin: 1em;
+    font-size: 3em;
+    font-family: "Fira Sans", sans-serif;
+}
+
+.contenedorimagen img{
+    width: 100%;
+    height: 20vh;
+    object-fit: cover;
+}
+
+.inicio h3{
+    font-family: "Fira Sans", sans-serif;
+    font-size: 2em;
+    color:  #000000;
+    margin-block: 1em;
+}
+
+.botoncta{
+    font-size: 1.5em;
+    background-color:  #82d1cd;
+    padding: 1em;
+    border-radius: 30px;
+    background-color: #82d1cd;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #000000;
+     border: 2px solid transparent;
+}
+
+.botoncta:hover {
+  background-color: transparent;
+  border: 2px solid #82d1cd;
+  color: #82d1cd;
+}
+
+
+
+@media (min-width: 900px) {
+    .contenedorgrid{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+         
+    }
+
+    .titulo{
+        margin-top: 0;
+        padding-top: 0;
+    }
+   .contenedorimagen img{
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    }
+    .info{
+         display: flex;
+        flex-direction: column;
+        justify-content: center; 
+        align-items: center; 
+        text-align: center;
+        padding: 2rem;
+    }
+
+    
+}

@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "nombre": "Cortometrajes",
+        "precio": 500000,
+        "stock": 2,
+        "imagen": "/images/cortometraje.jpg",
+        "descripcion": "Desarrollamos cortometrajes de manera integral, acompañando el proceso desde la idea inicial hasta la edición final. Trabajamos en la construcción de la narrativa, la planificación de escenas, la estética visual y el montaje, buscando contar historias que generen impacto emocional. Es un servicio pensado para proyectos más creativos y cinematográficos, donde la intención es transmitir una historia con identidad propia.",
+        "destacado": true
+    },
+    {
+        "id": 2,
+        "nombre": "Edición de video",
+        "precio": 25500,
+        "stock": 10,
+        "imagen": "/images/edicionvideo.jpg",
+        "descripcion": "Nos encargamos de transformar material en bruto en un video final dinámico y profesional. Trabajamos el montaje, ritmo, cortes, música, color y detalles visuales para lograr una pieza coherente y atractiva. Este servicio es ideal para contenido de redes sociales, proyectos personales o material promocional que necesite captar la atención y comunicar de forma clara.",
+          "destacado": true
+    },
+    {
+        "id": 3,
+        "nombre": "Sesión fotográfica",
+        "precio": 30000,
+        "stock": 15,
+        "imagen": "/images/sesionfoto.jpeg",
+        "descripcion": "Realizamos sesiones fotográficas enfocadas en capturar momentos, personas o productos con una mirada estética cuidada. Trabajamos la iluminación, encuadre y dirección durante la sesión, y luego realizo una edición que potencia la imagen final. El objetivo es lograr fotos de calidad profesional que reflejen estilo, personalidad o concepto.",
+          "destacado": false
+    },
+    {
+    "id": 4,
+    "nombre": "Motion graphics",
+    "precio": 28000,
+    "stock": 10,
+    "imagen": "/images/motiongraphics.jpg",
+    "descripcion": "Creamos piezas de motion graphics que combinan animación, diseño y ritmo visual para comunicar ideas de forma clara y atractiva. Trabajamos con textos, formas, imágenes y efectos en movimiento, cuidando la estética y la coherencia visual en cada detalle. Este servicio es ideal para contenido de redes sociales, presentaciones, publicidades o proyectos que necesiten destacar a través de la animación.",
+    "destacado": false
+}
+]

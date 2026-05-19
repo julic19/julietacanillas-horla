@@ -1,0 +1,62 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  gap: 16px;
+
+  /* estilo tipo card */
+  background-color: #fff;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.titulo {
+  font-size: 1.5em;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.5em;
+}
+
+.campo label {
+  font-size: 0.8em;
+  color: #555;
+}
+
+.campo input {
+  padding: 0.7em;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.9em;
+  transition: all 0.2s ease;
+}
+
+.campo input:focus {
+  border: 1px solid #82d1cd;
+}
+
+/* reutilizás tu estilo de botón */
+.agregar {
+  padding: 1em;
+  border-radius: 8px;
+  background-color: #82d1cd;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.agregar:hover {
+  background-color: transparent;
+  border: 2px solid #82d1cd;
+  color: #82d1cd;
+}

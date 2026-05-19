@@ -1,0 +1,60 @@
+.header{
+    background-color: #141414;
+    padding: 10px;
+    text-align: center;
+    font-family: "Roboto", sans-serif;
+    
+}
+
+.header h1{
+    color: #ffffff;
+  
+    font-size: 2em;
+}
+
+.header ul{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-inline: 4em;
+}
+
+.header nav li a{
+    color: #82d1cd;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    
+}
+.header nav li a:hover{
+    color: #ffffff;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    
+}
+
+.contenedorfoto{
+    width: 100px;
+}
+
+.headernombre{
+    display: flex;
+    
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 500px) {
+
+    .header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+  .header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+}

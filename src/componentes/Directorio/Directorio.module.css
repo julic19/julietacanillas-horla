@@ -1,0 +1,13 @@
+.contenedorflex {
+  display: block;
+}
+
+
+@media (min-width: 768px) {
+  .contenedorflex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+}
