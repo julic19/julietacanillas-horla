@@ -1,0 +1,95 @@
+.contenedorLogin { /* Aplica el cambio según el archivo correspondiente */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;  /* 🚀 Cambiado de 'center' a 'flex-start' para controlar el inicio superior */
+  min-height: auto;         /* 🚀 Eliminamos el forzado de altura total en celulares */
+  padding: 2.5rem 1.5rem;   /* 🚀 Define un "aire" controlado y fijo arriba (2.5rem) */
+  box-sizing: border-box;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 24rem;
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 2rem 1.5rem;
+  gap: 20px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* Campos del formulario */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form input {
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form input:focus {
+  border: 1px solid #82d1cd;
+}
+
+/* Botón de ingreso */
+.botonIngresar {
+  padding: 1em;
+  border-radius: 8px;
+  background-color: #82d1cd;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #141414;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.botonIngresar:hover {
+  background-color: transparent;
+  border: 2px solid #82d1cd;
+  color: #82d1cd;
+}
+
+/* Texto de registro inferior */
+.textoRegistro {
+  font-size: 0.9rem;
+  color: #555555;
+  margin: 0;
+}
+
+.linkRegistro {
+  color: #141414;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.linkRegistro:hover {
+  color: #82d1cd;
+}
+
+/* ==========================================
+   RESPONSIVE (Escritorio)
+   ========================================== */
+@media (min-width: 1024px) {
+  .contenedorLogin {
+    padding: 3rem;
+  }
+
+  .tarjeta {
+    max-width: 28rem; /* 🚀 Crece un poco en escritorio para mayor comodidad */
+    padding: 3rem 2.5rem; /* 🚀 Más aire interno */
+  }
+}

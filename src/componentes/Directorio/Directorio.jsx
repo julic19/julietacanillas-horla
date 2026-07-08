@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import TarjetaContacto from './TarjetaContacto';
 import styles from './Directorio.module.css';
-
+import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase/config';
+import Spinner from '../Spinner/Spinner';
 function Directorio({ Mensaje }) {
     const [contactos, setContactos] = useState([]);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
-    useEffect(() => {
+    /*useEffect(() => {
         fetch('/data/nosotros.json')
             .then((respuesta) => {
                 if (!respuesta.ok) {
@@ -24,9 +26,25 @@ function Directorio({ Mensaje }) {
                 setCargando(false);
             })
 
+    }, []);*/
+
+    useEffect(() => {
+        const equipoDB = collection(db, "equipo") //aca va el nombre de la coleccion de firestore
+        getDocs(equipoDB)
+            .then((resp) => {
+                setContactos(
+                    resp.docs.map((doc) => ({ ...doc.data(), id: doc.id }))
+                );
+                setCargando(false);
+            })
+            .catch((error) => {
+                setError("No se pudo cargar el equipo. Intentá de nuevo más tarde.");
+                setCargando(false);
+            });
     }, []);
+
     if (cargando) {
-        return <p>Cargando equipo, por favor espere...</p>;
+        return <Spinner mensaje="Cargando equipo..." />;
     }
     if (error) {
         return <p>Error: {error}</p>;

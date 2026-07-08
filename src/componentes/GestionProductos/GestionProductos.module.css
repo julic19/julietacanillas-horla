@@ -1,0 +1,236 @@
+.seccionGestion {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: sans-serif;
+}
+
+/* En mobile: Formulario arriba, Lista abajo */
+.panelContenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ==========================================
+   RESPONSIVE (Escritorio - A partir de 1024px)
+   ========================================== */
+@media (min-width: 1024px) {
+  .panelContenedor {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* Formulario a la izquierda con tamaño fijo */
+  .columnaFormulario {
+    flex: 1;
+    max-width: 380px;
+    position: sticky;
+    top: 2rem;
+  }
+
+  /* Lista a la derecha ocupando el espacio restante */
+  .columnaLista {
+    flex: 2;
+  }
+}
+
+/* ==========================================
+   ESTILOS DE LA LISTA EN FILAS COMPACTAS
+   ========================================== */
+.listaProductos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Separación limpia entre filas */
+}
+
+/* Cada ítem ahora es una fila horizontal */
+.filaServicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid #eee;
+  transition: border-color 0.2s ease;
+  gap: 15px;
+}
+
+.filaServicio:hover {
+  border-color: #82d1cd;
+}
+
+/* Contenedor de foto + texto de info */
+.bloqueInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+/* Foto chica al lado de la información */
+.fotoMiniatura {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  flex-shrink: 0; /* Evita que la foto se deforme */
+}
+
+/* Textos de la info del servicio */
+.detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nombreServicio {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #141414;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.precioServicio {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #141414;
+  margin: 0;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN COMPACTOS
+   ========================================== */
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.botonEditar, .botonEliminar {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.botonEditar {
+  background-color: #82d1cd;
+  color: #141414;
+}
+
+.botonEditar:hover {
+  background-color: transparent;
+  border-color: #82d1cd;
+  color: #82d1cd;
+}
+
+.botonEliminar {
+  background-color: #141414;
+  color: #fff;
+}
+
+.botonEliminar:hover {
+  background-color: transparent;
+  border-color: #141414;
+  color: #141414;
+}
+
+.seccionGestion h2 {
+  font-size: 2rem;               /* Grande y dominante */
+  font-weight: 800;               /* Peso extra en negrita */
+  color: #141414;                 /* Negro pleno */
+  letter-spacing: -0.5px;         /* Un toque más moderno y cerrado */
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;      /* Opcional: si querés mantener la fuerza visual del diseño anterior */
+}
+
+.seccionGestion h3 {
+  font-size: 1.3rem;             /* Tamaño intermedio */
+  font-weight: 600;               /* Negrita pero más ligera que el h2 */
+  color: #555555;                 /* Un gris oscuro para quitarle peso visual frente al h2 */
+  letter-spacing: 0.5px;          /* Un poco más abierto */
+  margin-top: 0;                  /* Reseteamos márgenes */
+  margin-bottom: 1rem;
+}
+
+/* Estilo para las líneas divisorias <hr /> opcionales */
+.seccionGestion hr {
+  border: 0;
+  height: 1px;
+  background-color: #eaeaea;
+  margin-block: 1.5rem;
+}
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 90vw;
+    width: 320px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.modal p {
+    font-size: 1em;
+    color: #141414;
+}
+
+.modalAcciones {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.botonCancelar {
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 2px solid #141414;
+    color: #141414;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botonCancelar:hover {
+    background-color: #141414;
+    color: #fff;
+}
+/* En celulares muy chicos, si los botones aprietan el texto, los mandamos abajo */
+@media (max-width: 480px) {
+  .filaServicio {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .acciones {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

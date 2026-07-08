@@ -1,0 +1,250 @@
+/* ==========================================
+   DISEÑO DE CONTENEDORES (Mobile First)
+   ========================================== */
+
+.seccionGestion {
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.panelContenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%; /* Asegura que ocupe todo el ancho disponible */
+}
+
+/* Títulos con la jerarquía unificada */
+.seccionGestion h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #141414;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.seccionGestion h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #555555;
+  letter-spacing: 0.5px;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.seccionGestion hr {
+  border: 0;
+  height: 1px;
+  background-color: #eaeaea;
+  margin-block: 1.5rem;
+}
+
+/* ==========================================
+   RESPONSIVE (Escritorio Corregido)
+   ========================================== */
+@media (min-width: 1024px) {
+  .seccionGestion {
+    max-width: 1400px;
+    padding: 2rem;
+  }
+
+  .panelContenedor {
+    flex-direction: row;       /* Los pone uno al lado del otro */
+    align-items: flex-start;
+    gap: 4rem;                 /* Espacio de separación real entre columnas */
+    flex-wrap: nowrap;         /* 🚀 Evita estrictamente que se encimen */
+  }
+
+  .columnaFormulario {
+    flex: 0 0 400px;           /* 🚀 Ancho fijo exacto de 400px para el formulario, ni se estira ni se achica */
+    position: sticky;
+    top: 2rem;
+  }
+
+  .columnaLista {
+    flex: 1;                   /* 🚀 Toma TODO el espacio restante de la pantalla de manera fluida */
+    min-width: 0;              /* 🚀 Previene el desborde y solapamiento de textos en flexbox */
+  }
+  
+  .form {
+    padding: 2.5rem !important;
+  }
+  
+  .filaCupon {
+    padding: 1.5rem 1.2rem !important;
+  }
+}
+
+/* ==========================================
+   ESTILOS DEL FORMULARIO DE CUPONES
+   ========================================== */
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 1.5rem;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.form input {
+  padding: 0.8em;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form input:focus {
+  border: 1px solid #82d1cd;
+}
+
+.botonCrear {
+  padding: 1em;
+  border-radius: 8px;
+  background-color: #82d1cd;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #141414;
+}
+
+.botonCrear:hover {
+  background-color: transparent;
+  border: 2px solid #82d1cd;
+  color: #82d1cd;
+}
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 90vw;
+    width: 320px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.modal p {
+    font-size: 1em;
+    color: #141414;
+}
+
+.modalAcciones {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.botonCancelar {
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 2px solid #141414;
+    color: #141414;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botonCancelar:hover {
+    background-color: #141414;
+    color: #fff;
+}
+/* ==========================================
+   ESTILOS DE LA LISTA DE CUPONES
+   ========================================== */
+.listaCupones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filaCupon {
+border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-bottom: 1px solid #eaeaea;
+  padding: 1rem 0.8rem;
+  gap: 16px;
+  transition: background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.filaCupon:hover {
+  background-color: #f9f9f9;
+}
+
+.infoCupon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.codigoTexto {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #141414;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.descuentoTexto {
+  font-size: 0.95rem;
+  color: #555555;
+  margin: 0;
+}
+
+.descuentoTexto span {
+  color: #82d1cd;
+  font-weight: bold;
+}
+
+.botonEliminar {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-size: 0.75em;
+  transition: all 0.2s ease;
+  border: 1.5px solid transparent;
+  background-color: #141414;
+  color: #fff;
+}
+
+.botonEliminar:hover {
+  background-color: transparent;
+  border-color: #141414;
+  color: #141414;
+}

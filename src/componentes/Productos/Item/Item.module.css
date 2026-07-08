@@ -75,6 +75,13 @@
     
 }
 
+.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center; /* opcional */
+}
+
 @media (min-width: 500px) {
   .avatar{
     max-width: 350px;

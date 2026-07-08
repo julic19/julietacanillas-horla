@@ -60,3 +60,9 @@
   border: 2px solid #82d1cd;
   color: #82d1cd;
 }
+
+.error {
+    color: #e53e3e;
+    font-size: 0.8em;
+    margin: 0;
+}

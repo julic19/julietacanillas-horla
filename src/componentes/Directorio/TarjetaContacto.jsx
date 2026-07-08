@@ -1,11 +1,11 @@
 import styles from './TarjetaContacto.module.css';
 
-function TarjetaContacto({ nombre, email, puesto, foto }) {
+function TarjetaContacto({ nombre, linkedinURL, puesto, fotoURL }) {
   return (
     <div >
       <div className={styles.card}>
         <img 
-          src={foto} 
+          src={fotoURL} 
           className={styles.avatar} 
           alt={nombre} 
         />
@@ -13,7 +13,7 @@ function TarjetaContacto({ nombre, email, puesto, foto }) {
         <div className={styles.cardbody}>
           <h6>{nombre}</h6>
           <p className="mb-1">{puesto}</p>
-          <small>{email}</small>
+          <small>{linkedinURL}</small>
         </div>
       </div>
     </div>

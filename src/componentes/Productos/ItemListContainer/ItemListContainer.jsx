@@ -6,6 +6,9 @@
 import { ItemList } from "../ItemList/Itemlist";
 import styles from './ItemListContainer.module.css'
 import { useState, useEffect } from "react";
+import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { db } from '../../../firebase/config';
+import Spinner from "../../Spinner/Spinner";
 
 
 export function ItemListContainer({ Mensaje, Destacados }) {
@@ -13,8 +16,8 @@ export function ItemListContainer({ Mensaje, Destacados }) {
     const [productos, setProductos] = useState([]);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
-
-
+    const [categoriaActiva, setCategoriaActiva] = useState('Todas');
+    /*
     useEffect(() => {
         fetch('/data/productos.json')
             .then((respuesta) => {
@@ -33,19 +36,58 @@ export function ItemListContainer({ Mensaje, Destacados }) {
             .finally(() => {
                 setCargando(false);
             });
+    }, []);*/
+
+    useEffect(() => {
+        const prodDB = collection(db, "productos") //aca va el nombre de la coleccion de firestore
+        getDocs(prodDB)
+            .then((resp) => {
+                setProductos(
+                    resp.docs.map((doc) => {
+                        return { ...doc.data(), idFirestore: doc.id }
+                    })
+                );
+                setCargando(false);
+            })
+            .catch((error) => {
+                setError("No se pudieron cargar los productos. Intentá de nuevo más tarde.");
+                setCargando(false);
+            });
     }, []);
+
+
+
     if (cargando) {
-        return <p>Cargando productos, por favor espere...</p>;
+        return <Spinner mensaje="Cargando servicios..." />;
     }
     if (error) {
         return <p>Error: {error}</p>;
     }
 
-    const productosAMostrar = Destacados ? productos.filter(prod => prod.destacado) : productos;
+    const categorias = ['Todas', ...new Set(productos.map(p => p.categoria).filter(Boolean))];
+
+    const productosAMostrar = productos.filter(prod => {
+        const pasaDestacado = Destacados ? prod.destacado : true;
+        const pasaCategoria = categoriaActiva === 'Todas' ? true : prod.categoria === categoriaActiva;
+        return pasaDestacado && pasaCategoria;
+    });
 
     return (
         <div className={styles.servicios}>
-            <h2>{Mensaje}</h2>
+            <h2 className="titulo-pagina">{Mensaje}</h2>
+            {!Destacados && (
+                <div className={styles.filtros}>
+                    {categorias.map(cat => (
+                        <button
+                            key={cat}
+                            onClick={() => setCategoriaActiva(cat)}
+                            className={`${styles.filtroBton} ${categoriaActiva === cat ? styles.filtroActivo : ''}`}
+                        >
+                            {cat}
+                        </button>
+                    ))}
+                </div>
+            )}
             <div className={styles.productos}>
                 <ItemList productos={productosAMostrar} />
             </div>

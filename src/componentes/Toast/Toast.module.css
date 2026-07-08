@@ -1,0 +1,31 @@
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    font-size: 1.1em;
+    font-weight: 500;
+    z-index: 1000;
+    text-align: center;
+    min-width: 280px;
+    max-width: 90vw;
+    animation: aparecer 0.2s ease;
+    border: #141414 solid 2px;
+}
+
+.exito {
+    background-color: #82d1cd;
+    color: #141414;
+}
+
+.error {
+    background-color: #e53e3e;
+    color: #fff;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translate(-50%, -45%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}

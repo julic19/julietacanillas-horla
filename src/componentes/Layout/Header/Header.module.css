@@ -1,60 +1,131 @@
-.header{
+.header {
     background-color: #141414;
     padding: 10px;
     text-align: center;
     font-family: "Roboto", sans-serif;
-    
+    position: sticky;
+    /* 🚀 Hace la magia de quedarse fijo */
+    top: 0;
+    /* Se clava justo en el borde superior */
+    left: 0;
+    width: 100%;
+    /* Ocupa todo el ancho */
+    z-index: 1000;
+    /* Asegura que quede siempre POR ENCIMA del contenido que pasa haciendo scroll */
+
+    box-sizing: border-box;
 }
 
-.header h1{
+.headernombre {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🚀 NUEVA CLASE: Resuelve el alineamiento horizontal y quita el subrayado del link */
+.enlaceLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Evita que el título se subraye por ser un link */
+    gap: 12px;             /* Controla la separación exacta entre el logo y tu texto */
+}
+
+.header h1 {
     color: #ffffff;
-  
     font-size: 2em;
+    margin: 0;             /* Limpiamos márgenes por defecto para evitar desfases */
 }
 
-.header ul{
+.contenedorfoto {
+    width: 100px;
+    margin: 0;             /* Resetea el margen nativo de la etiqueta figure */
+}
+
+.contenedorfoto img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.header ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding-inline: 4em;
 }
 
-.header nav li a{
+.header nav li a {
     color: #82d1cd;
     font-size: 1.1em;
     text-transform: uppercase;
-    
+
 }
-.header nav li a:hover{
+
+.header nav li a:hover {
     color: #ffffff;
     font-size: 1.1em;
     text-transform: uppercase;
-    
+
 }
 
-.contenedorfoto{
+.badge {
+    background-color: #82d1cd;
+    color: #000;
+    border-radius: 40%;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.contenedorfoto {
     width: 100px;
 }
 
-.headernombre{
+.headernombre {
     display: flex;
-    
+
     justify-content: center;
     align-items: center;
 }
+.usuarioSaludo {
+  color: #eaeaea;         /* 🚀 El tono blanco/grisáceo suave que pediste */
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
 
+.botonLogout {
+  background-color: transparent;
+  border: 1.5px solid #eaeaea; /* Borde sutil blanco suave */
+  color: #eaeaea;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botonLogout:hover {
+  background-color: #eaeaea;
+  color: #141414; /* Invierte colores al pasar el cursor */
+  border-color: #eaeaea;
+}
 @media (min-width: 500px) {
 
-    .header{
+    .header {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
 
-  .header ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    justify-content: center;
-  }
+    .header ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+    }
 }

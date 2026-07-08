@@ -26,3 +26,20 @@ img{
 li{
     list-style: none;
 }
+
+/* ==========================================
+   CLASE GLOBAL PARA TÍTULOS PRINCIPALES DE PÁGINA
+   ========================================== */
+
+.titulo-pagina {
+  font-size: 2rem;                 /* Grande y dominante */
+  font-weight: 800;                 /* Peso extra en negrita */
+  color: #141414;                   /* Negro pleno */
+  letter-spacing: -0.5px;           /* Espaciado moderno y cerrado */
+  margin-top: 0;                    /* Resetea márgenes superiores */
+  margin-bottom: 0.5rem;            /* Espacio controlado antes del <hr> */
+  text-transform: uppercase;        /* Todo en mayúsculas */
+  
+  /* Tipografía limpia y consistente */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
