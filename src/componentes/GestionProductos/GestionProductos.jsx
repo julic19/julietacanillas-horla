@@ -98,8 +98,11 @@ const Gestion = () => {
                 }
             }
 
-            const productoCompleto = { ...datosForm, imagen: urlImagen };
-
+            const productoCompleto = {
+                ...datosForm,
+                imagen: urlImagen,
+                id: datosForm.id || Date.now() 
+            };
             if (productoAEditar) {
                 const docRef = doc(db, "productos", productoAEditar.idFirestore);
                 await updateDoc(docRef, productoCompleto);
@@ -167,7 +170,7 @@ const Gestion = () => {
                                     >
                                         Editar
                                     </button>
-                                    {/* ✅ paso 3 — abre el modal con el id */}
+
                                     <button
                                         onClick={() => setModalEliminar(prod.idFirestore)}
                                         className={styles.botonEliminar}
@@ -183,7 +186,7 @@ const Gestion = () => {
 
             </div>
 
-            {/* ✅ paso 4 — modal de confirmación */}
+
             {modalEliminar && (
                 <div className={styles.modalOverlay}>
                     <div className={styles.modal}>
